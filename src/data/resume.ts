@@ -214,18 +214,18 @@ export const projects: Project[] = [
     links: [{ label: 'View', href: 'https://bandithcardstore.com/' }]
   },
   {
-    title: 'RentMee',
+    title: 'TosDer',
     type: 'Full stack',
     year: '2026',
     description:
-      'Rental billing for room and property owners in Cambodia. Record utilities once a month, generate QR-payable invoices, and track what has been paid.',
-    stack: ['Laravel', 'React', 'MySQL', 'Tailwind CSS'],
-    cover: '/projects/rentmee.webp',
-    coverAlt: 'RentMee invoice icon',
-    coverWidth: 800,
-    coverHeight: 800,
-    fit: 'contain',
-    links: [{ label: 'View', href: 'https://rentmee.srosthai.me/' }]
+      'A community-built Cambodia travel platform. Explore real routes, make them your own, and share the trips you know.',
+    stack: ['Next.js', 'React'],
+    cover: '/projects/tosder.webp',
+    coverAlt: 'TosDer Cambodia travel platform cover',
+    coverWidth: 1200,
+    coverHeight: 630,
+    fit: 'cover',
+    links: [{ label: 'View', href: 'https://tosder.srosthai.me/' }]
   }
 ];
 
