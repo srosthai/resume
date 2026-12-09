@@ -51,12 +51,12 @@ import { events } from '../data/resume';
         {event.gallery?.length && (
           <div class="event__gallery" aria-label={`${event.title} photos`}>
             {event.gallery.map((photo) => (
-              <a
+              <button
+                type="button"
                 class="event__photo"
-                href={photo.src}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`Open photo: ${photo.alt}`}
+                data-lightbox-src={photo.src}
+                data-lightbox-alt={photo.alt}
+                aria-label={`View photo: ${photo.alt}`}
               >
                 <img
                   src={photo.src}
@@ -66,7 +66,7 @@ import { events } from '../data/resume';
                   loading="lazy"
                   decoding="async"
                 />
-              </a>
+              </button>
             ))}
           </div>
         )}

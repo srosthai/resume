@@ -1107,10 +1107,13 @@ section[id] {
 
 .event__photo {
   display: block;
+  width: 100%;
+  padding: 0;
   aspect-ratio: 3 / 2;
   overflow: hidden;
   border: 1px solid var(--line);
   background: var(--paper-2);
+  cursor: zoom-in;
 }
 
 .event__photo img {
@@ -1306,6 +1309,62 @@ section[id] {
 }
 
 body:has(.portrait-dialog[open]) {
+  overflow: hidden;
+}
+
+/* Photo lightbox */
+
+.photo-dialog {
+  width: min(94vw, 1100px);
+  max-width: 1100px;
+  max-height: 90vh;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.55);
+}
+
+.photo-dialog::backdrop {
+  background: rgba(5, 9, 11, 0.82);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.photo-dialog img {
+  display: block;
+  width: 100%;
+  max-height: 86vh;
+  object-fit: contain;
+  background: var(--paper-2);
+}
+
+.photo-dialog__close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--paper) 90%, transparent);
+  color: var(--ink);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.photo-dialog__close:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+body:has(.photo-dialog[open]) {
   overflow: hidden;
 }
 
