@@ -18,22 +18,46 @@ import { events } from '../data/resume';
 
         {event.description && <p class="event__summary">{event.description}</p>}
 
+        {(event.organizers?.length || event.sponsor) && (
+          <div class="event__partners">
         {event.organizers?.length && (
-          <p class="event__line">
-            Organized by
-            {event.organizers.map((organizer, index) => (
-              <>
-                {index > 0 && (index === event.organizers!.length - 1 ? ' and ' : ', ')}
-                <a href={organizer.url} target="_blank" rel="noreferrer">{organizer.name}</a>
-              </>
-            ))}.
-          </p>
+          <div class="event__partner-group">
+            <p class="event__partner-label">Organizers</p>
+            <ul class="event__partner-list">
+              {event.organizers.map((organizer) => (
+                <li>
+                  <a href={organizer.url} target="_blank" rel="noreferrer">
+                    {organizer.logo && (
+                      <span class="event__partner-logo">
+                        <img src={organizer.logo} alt="" loading="lazy" decoding="async" />
+                      </span>
+                    )}
+                    <span>{organizer.name}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         )}
 
         {event.sponsor && (
-          <p class="event__line event__sponsor">
-            Sponsored by <a href={event.sponsor.url} target="_blank" rel="noreferrer">{event.sponsor.name}</a>.
-          </p>
+          <div class="event__partner-group">
+            <p class="event__partner-label">Sponsor</p>
+            <ul class="event__partner-list">
+              <li>
+                <a href={event.sponsor.url} target="_blank" rel="noreferrer">
+                  {event.sponsor.logo && (
+                    <span class="event__partner-logo">
+                      <img src={event.sponsor.logo} alt="" loading="lazy" decoding="async" />
+                    </span>
+                  )}
+                  <span>{event.sponsor.name}</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        )}
+          </div>
         )}
 
         {event.image && (

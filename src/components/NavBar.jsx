@@ -55,12 +55,12 @@ export default function NavBar() {
       activeTextColor={theme === 'dark' ? '#0a0a0a' : '#ffffff'}
       size="sm"
       frame
-      animationTime={550}
-      particleCount={12}
+      animationTime={480}
+      particleCount={6}
       timeVariance={220}
-      spread={44}
-      gooeyness={0.5}
-      wobble={0.42}
+      spread={18}
+      gooeyness={0.32}
+      wobble={0.24}
       hoverEffect
       className="header-gooey"
       ariaLabel="Sections"

@@ -263,8 +263,8 @@ export interface EventItem {
   title: string;
   type: string;
   role: string;
-  organizers?: { name: string; url: string }[];
-  sponsor?: { name: string; url: string };
+  organizers?: { name: string; url: string; logo?: string }[];
+  sponsor?: { name: string; url: string; logo?: string };
   result?: string;
   description?: string;
   image?: string;
@@ -281,10 +281,10 @@ export const events: EventItem[] = [
     role: 'Participant',
     result: '2nd Place',
     organizers: [
-      { name: 'Techo Startup Center', url: 'https://tsc.gov.kh/' },
-      { name: 'Ministry of Economy and Finance', url: 'https://mef.gov.kh/' }
+      { name: 'Techo Startup Center', url: 'https://tsc.gov.kh/', logo: '/events/organizers/tsc.png' },
+      { name: 'Ministry of Economy and Finance', url: 'https://mef.gov.kh/', logo: '/events/organizers/mef.svg' }
     ],
-    sponsor: { name: 'Wing Bank', url: 'https://www.wingbank.com.kh/en' },
+    sponsor: { name: 'Wing Bank', url: 'https://www.wingbank.com.kh/en', logo: '/events/organizers/wing-bank.svg' },
     gallery: [
       { src: '/events/turing-cycle9/01.webp', alt: 'Turing Hackathon Cycle 9 team at the venue' },
       { src: '/events/turing-cycle9/02.webp', alt: 'Team working on laptops during Turing Hackathon Cycle 9' },
@@ -307,7 +307,7 @@ export const events: EventItem[] = [
     result: '3rd Place',
     description: '60 Minute AI Digital Product Challenge. Built a website in 60 minutes.',
     organizers: [
-      { name: 'Khmer Coders', url: 'https://khmercoder.com/' }
+      { name: 'Khmer Coders', url: 'https://khmercoder.com/', logo: '/events/organizers/khmer-coders.svg' }
     ],
     gallery: [
       { src: '/events/khmer-coder-v2/01.webp', alt: 'TosDer team table sign at Khmer Coders Gathering V2' },
