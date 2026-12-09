@@ -40,6 +40,26 @@ import { events } from '../data/resume';
           </div>
         )}
 
+        {event.coOrganizers?.length && (
+          <div class="event__partner-group">
+            <p class="event__partner-label">Co-organizers</p>
+            <ul class="event__partner-list">
+              {event.coOrganizers.map((organizer) => (
+                <li>
+                  <a href={organizer.url} target="_blank" rel="noreferrer">
+                    {organizer.logo && (
+                      <span class="event__partner-logo">
+                        <img src={organizer.logo} alt="" loading="lazy" decoding="async" />
+                      </span>
+                    )}
+                    <span>{organizer.name}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
         {event.sponsor && (
           <div class="event__partner-group">
             <p class="event__partner-label">Sponsor</p>

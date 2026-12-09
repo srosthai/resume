@@ -264,6 +264,7 @@ export interface EventItem {
   type: string;
   role: string;
   organizers?: { name: string; url: string; logo?: string }[];
+  coOrganizers?: { name: string; url: string; logo?: string }[];
   sponsor?: { name: string; url: string; logo?: string };
   result?: string;
   description?: string;
@@ -308,6 +309,11 @@ export const events: EventItem[] = [
     description: '60 Minute AI Digital Product Challenge. Built a website in 60 minutes.',
     organizers: [
       { name: 'Khmer Coders', url: 'https://khmercoder.com/', logo: '/events/organizers/khmer-coders.svg' }
+    ],
+    coOrganizers: [
+      { name: 'Jobify', url: 'https://jobify.works/km', logo: '/events/organizers/jobify.svg' },
+      { name: 'Wedatau', url: 'https://wedatau.org/', logo: '/events/organizers/wedatau.png' },
+      { name: 'MyLekha', url: 'https://mylekha.net/km/%E1%9E%91%E1%9F%86%E1%9E%96%E1%9F%90%E1%9E%9A%E1%9E%8A%E1%9E%BE%E1%9E%98/', logo: '/events/organizers/mylekha.webp' }
     ],
     gallery: [
       { src: '/events/khmer-coder-v2/01.webp', alt: 'TosDer team table sign at Khmer Coders Gathering V2' },
