@@ -1,0 +1,46 @@
+---
+import { events } from '../data/resume';
+---
+
+<div class="events">
+  {events.map((event) => (
+    <article class="event">
+      <div class="event__meta">
+        <p class="event__type">{event.type}</p>
+        <p class="event__role">{event.role}</p>
+      </div>
+
+      <div class="event__body">
+        <h3>{event.title}</h3>
+
+        <p class="event__line">
+          Organized by
+          {event.organizers.map((organizer, index) => (
+            <>
+              {index > 0 && (index === event.organizers.length - 1 ? ' and ' : ', ')}
+              <a href={organizer.url} target="_blank" rel="noreferrer">{organizer.name}</a>
+            </>
+          ))}.
+        </p>
+
+        {event.sponsor && (
+          <p class="event__line event__sponsor">
+            Sponsored by <a href={event.sponsor.url} target="_blank" rel="noreferrer">{event.sponsor.name}</a>.
+          </p>
+        )}
+
+        {event.image && (
+          <img
+            class="event__image"
+            src={event.image}
+            alt={event.imageAlt ?? event.title}
+            width={event.imageWidth ?? 1200}
+            height={event.imageHeight ?? 630}
+            loading="lazy"
+            decoding="async"
+          />
+        )}
+      </div>
+    </article>
+  ))}
+</div>

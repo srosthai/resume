@@ -258,3 +258,28 @@ export const education: Education[] = [
     mark: 'KD'
   }
 ];
+
+export interface EventItem {
+  title: string;
+  type: string;
+  role: string;
+  organizers: { name: string; url: string }[];
+  sponsor?: { name: string; url: string };
+  image?: string;
+  imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+}
+
+export const events: EventItem[] = [
+  {
+    title: 'Turing Hackathon Cycle 9',
+    type: 'Hackathon',
+    role: 'Participant',
+    organizers: [
+      { name: 'Techo Startup Center', url: 'https://tsc.gov.kh/' },
+      { name: 'Ministry of Economy and Finance', url: 'https://mef.gov.kh/' }
+    ],
+    sponsor: { name: 'Wing Bank', url: 'https://www.wingbank.com.kh/en' }
+  }
+];

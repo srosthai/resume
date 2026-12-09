@@ -1001,6 +1001,78 @@ section[id] {
   font-size: 13px;
 }
 
+/* Hackathons and events */
+
+.events {
+  display: grid;
+}
+
+.event {
+  display: grid;
+  grid-template-columns: 165px minmax(0, 1fr);
+  gap: clamp(20px, 4vw, 40px);
+  padding-block: 28px;
+  border-top: 1px solid var(--line);
+}
+
+.event:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.event:last-child {
+  padding-bottom: 0;
+}
+
+.event__type {
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+.event__role {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.event h3 {
+  font-family: var(--display);
+  font-size: clamp(24px, 2.3vw, 29px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.event__line {
+  max-width: 62ch;
+  margin-top: 12px;
+  color: var(--ink-2);
+  font-size: 14px;
+}
+
+.event__sponsor {
+  margin-top: 6px;
+}
+
+.event__line a {
+  color: var(--ink);
+  text-decoration-color: var(--line-strong);
+}
+
+.event__line a:hover {
+  color: var(--accent);
+}
+
+.event__image {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  margin-top: 20px;
+  border: 1px solid var(--line);
+}
+
 /* Contact */
 
 .contact {
@@ -1299,6 +1371,21 @@ html.theme-transition .theme-toggle {
 
   .project-row.spotlight-card {
     grid-template-columns: 190px minmax(0, 1fr);
+  }
+
+  .event {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .event__meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .event__role {
+    margin-top: 0;
   }
 
   .contact__inner {

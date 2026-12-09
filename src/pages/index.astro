@@ -7,6 +7,7 @@ import Experience from '../components/Experience.astro';
 import ProjectList from '../components/ProjectList.astro';
 import Skills from '../components/Skills.astro';
 import Education from '../components/Education.astro';
+import Events from '../components/Events.astro';
 import Contact from '../components/Contact.astro';
 import { approach } from '../data/resume';
 
@@ -48,6 +49,12 @@ const description =
   <Section id="education" label="Education">
     <Reveal>
       <Education />
+    </Reveal>
+  </Section>
+
+  <Section id="events" label="Hackathons & Events">
+    <Reveal>
+      <Events />
     </Reveal>
   </Section>
 

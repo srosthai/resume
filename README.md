@@ -32,7 +32,7 @@ The production output is written to `dist/`.
 
 ## Content
 
-All resume content lives in [`src/data/resume.ts`](src/data/resume.ts): profile, summary, work history, skills, education, and selected projects. Update that file rather than editing markup.
+All resume content lives in [`src/data/resume.ts`](src/data/resume.ts): profile, summary, work history, skills, education, hackathons and events, and selected projects. Update that file rather than editing markup.
 
 ## Media
 
