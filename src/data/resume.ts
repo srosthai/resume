@@ -301,13 +301,23 @@ export const events: EventItem[] = [
     ]
   },
   {
-    title: 'Khmer Coder Gathering V2',
+    title: 'Khmer Coders Gathering V2',
     type: 'AI Challenge',
     role: 'Participant',
     result: '3rd Place',
     description: '60 Minute AI Digital Product Challenge. Built a website in 60 minutes.',
     organizers: [
       { name: 'Khmer Coders', url: 'https://khmercoder.com/' }
+    ],
+    gallery: [
+      { src: '/events/khmer-coder-v2/01.webp', alt: 'TosDer team table sign at Khmer Coders Gathering V2' },
+      { src: '/events/khmer-coder-v2/02.webp', alt: 'TosDer project on a laptop during the 60-minute challenge' },
+      { src: '/events/khmer-coder-v2/03.webp', alt: 'Third-place award cheque and TosDer laptop' },
+      { src: '/events/khmer-coder-v2/04.webp', alt: 'Team holding the third-place award cheque' },
+      { src: '/events/khmer-coder-v2/05.webp', alt: 'Team working during the Khmer Coders challenge' },
+      { src: '/events/khmer-coder-v2/06.webp', alt: 'Team smiling at their laptop during the challenge' },
+      { src: '/events/khmer-coder-v2/07.webp', alt: 'Team collaborating at a laptop' },
+      { src: '/events/khmer-coder-v2/08.webp', alt: 'Team receiving the third-place award on stage' }
     ]
   }
 ];
