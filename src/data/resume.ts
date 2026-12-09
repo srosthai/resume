@@ -269,6 +269,7 @@ export interface EventItem {
   imageAlt?: string;
   imageWidth?: number;
   imageHeight?: number;
+  gallery?: { src: string; alt: string }[];
 }
 
 export const events: EventItem[] = [
@@ -280,6 +281,20 @@ export const events: EventItem[] = [
       { name: 'Techo Startup Center', url: 'https://tsc.gov.kh/' },
       { name: 'Ministry of Economy and Finance', url: 'https://mef.gov.kh/' }
     ],
-    sponsor: { name: 'Wing Bank', url: 'https://www.wingbank.com.kh/en' }
+    sponsor: { name: 'Wing Bank', url: 'https://www.wingbank.com.kh/en' },
+    gallery: [
+      { src: '/events/turing-cycle9/01.webp', alt: 'Turing Hackathon Cycle 9 team at the venue' },
+      { src: '/events/turing-cycle9/02.webp', alt: 'Team working on laptops during Turing Hackathon Cycle 9' },
+      { src: '/events/turing-cycle9/03.webp', alt: 'Team holding RentMee phones at the hackathon' },
+      { src: '/events/turing-cycle9/04.webp', alt: 'Team holding the award cheque in the auditorium' },
+      { src: '/events/turing-cycle9/05.webp', alt: 'Team receiving the award on stage' },
+      { src: '/events/turing-cycle9/06.webp', alt: 'Team holding the trophy and award cheque' },
+      { src: '/events/turing-cycle9/07.webp', alt: 'Close view of the trophy and award cheque' },
+      { src: '/events/turing-cycle9/08.webp', alt: 'Team member holding the trophy' },
+      { src: '/events/turing-cycle9/09.webp', alt: 'Team presenting on stage at Turing Hackathon Cycle 9' },
+      { src: '/events/turing-cycle9/10.webp', alt: 'Turing Hackathon Cycle 9 team group portrait' },
+      { src: '/events/turing-cycle9/11.webp', alt: 'Team working together at a table' },
+      { src: '/events/turing-cycle9/12.webp', alt: 'Team group with the trophy and award cheque' }
+    ]
   }
 ];

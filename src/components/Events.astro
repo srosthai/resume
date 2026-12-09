@@ -40,6 +40,29 @@ import { events } from '../data/resume';
             decoding="async"
           />
         )}
+
+        {event.gallery?.length && (
+          <div class="event__gallery" aria-label={`${event.title} photos`}>
+            {event.gallery.map((photo) => (
+              <a
+                class="event__photo"
+                href={photo.src}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`Open photo: ${photo.alt}`}
+              >
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  width="1200"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+            ))}
+          </div>
+        )}
       </div>
     </article>
   ))}
