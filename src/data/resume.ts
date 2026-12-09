@@ -263,8 +263,10 @@ export interface EventItem {
   title: string;
   type: string;
   role: string;
-  organizers: { name: string; url: string }[];
+  organizers?: { name: string; url: string }[];
   sponsor?: { name: string; url: string };
+  result?: string;
+  description?: string;
   image?: string;
   imageAlt?: string;
   imageWidth?: number;
@@ -277,6 +279,7 @@ export const events: EventItem[] = [
     title: 'Turing Hackathon Cycle 9',
     type: 'Hackathon',
     role: 'Participant',
+    result: '2nd Place',
     organizers: [
       { name: 'Techo Startup Center', url: 'https://tsc.gov.kh/' },
       { name: 'Ministry of Economy and Finance', url: 'https://mef.gov.kh/' }
@@ -295,6 +298,16 @@ export const events: EventItem[] = [
       { src: '/events/turing-cycle9/10.webp', alt: 'Turing Hackathon Cycle 9 team group portrait' },
       { src: '/events/turing-cycle9/11.webp', alt: 'Team working together at a table' },
       { src: '/events/turing-cycle9/12.webp', alt: 'Team group with the trophy and award cheque' }
+    ]
+  },
+  {
+    title: 'Khmer Coder Gathering V2',
+    type: 'AI Challenge',
+    role: 'Participant',
+    result: '3rd Place',
+    description: '60 Minute AI Digital Product Challenge. Built a website in 60 minutes.',
+    organizers: [
+      { name: 'Khmer Coders', url: 'https://khmercoder.com/' }
     ]
   }
 ];

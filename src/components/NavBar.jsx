@@ -5,6 +5,7 @@ const items = [
   { label: 'Work', href: '#work' },
   { label: 'Projects', href: '#projects' },
   { label: 'Skills', href: '#skills' },
+  { label: 'Events', href: '#events' },
   { label: 'Contact', href: '#contact' }
 ];
 

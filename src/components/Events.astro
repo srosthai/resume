@@ -11,17 +11,24 @@ import { events } from '../data/resume';
       </div>
 
       <div class="event__body">
-        <h3>{event.title}</h3>
+        <div class="event__title-row">
+          <h3>{event.title}</h3>
+          {event.result && <span class="event__result">{event.result}</span>}
+        </div>
 
-        <p class="event__line">
-          Organized by
-          {event.organizers.map((organizer, index) => (
-            <>
-              {index > 0 && (index === event.organizers.length - 1 ? ' and ' : ', ')}
-              <a href={organizer.url} target="_blank" rel="noreferrer">{organizer.name}</a>
-            </>
-          ))}.
-        </p>
+        {event.description && <p class="event__summary">{event.description}</p>}
+
+        {event.organizers?.length && (
+          <p class="event__line">
+            Organized by
+            {event.organizers.map((organizer, index) => (
+              <>
+                {index > 0 && (index === event.organizers!.length - 1 ? ' and ' : ', ')}
+                <a href={organizer.url} target="_blank" rel="noreferrer">{organizer.name}</a>
+              </>
+            ))}.
+          </p>
+        )}
 
         {event.sponsor && (
           <p class="event__line event__sponsor">
