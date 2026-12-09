@@ -846,8 +846,9 @@ section[id] {
 }
 
 .tag-logo {
-  width: 14px;
-  height: 14px;
+  width: auto;
+  height: 16px;
+  max-width: 36px;
   flex: none;
   object-fit: contain;
 }

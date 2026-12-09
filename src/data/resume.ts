@@ -115,62 +115,32 @@ const skill = (name: string, url: string, icon: string): Skill => ({ name, url, 
 
 export const skillGroups: SkillGroup[] = [
   {
-    label: 'Backend',
+    label: 'AI',
     items: [
-      skill('PHP', 'https://www.php.net/', '/icons/php.svg'),
-      skill('Laravel', 'https://laravel.com/', '/icons/laravel.svg'),
-      skill('Blade', 'https://laravel.com/docs/blade', '/icons/laravel.svg'),
-      skill('REST APIs', 'https://developer.mozilla.org/en-US/docs/Glossary/REST', '/icons/rest.svg'),
-      skill('GraphQL', 'https://graphql.org/', '/icons/graphql.svg'),
-      skill('MySQL', 'https://www.mysql.com/', '/icons/mysql.svg'),
-      skill('Eloquent', 'https://laravel.com/docs/eloquent', '/icons/laravel.svg'),
-      skill('Sanctum', 'https://laravel.com/docs/sanctum', '/icons/laravel.svg'),
-      skill('Passport', 'https://laravel.com/docs/passport', '/icons/laravel.svg'),
-      skill('Role-based access', 'https://en.wikipedia.org/wiki/Role-based_access_control', '/icons/rbac.svg')
+      skill('Claude', 'https://claude.ai/', '/icons/claude.svg'),
+      skill('ChatGPT', 'https://chatgpt.com/', '/icons/chatgpt.svg'),
+      skill('Gemini', 'https://gemini.google.com/', '/icons/gemini.svg'),
+      skill('Grok', 'https://grok.com/', '/icons/grok.svg'),
+      skill('DeepSeek', 'https://www.deepseek.com/', '/icons/deepseek.svg')
     ]
   },
   {
-    label: 'Frontend',
+    label: 'AI agents',
     items: [
-      skill('JavaScript', 'https://developer.mozilla.org/en-US/docs/Web/JavaScript', '/icons/javascript.svg'),
-      skill('Vue.js', 'https://vuejs.org/', '/icons/vuedotjs.svg'),
-      skill('Nuxt', 'https://nuxt.com/', '/icons/nuxt.svg'),
-      skill('Vant UI', 'https://vant-ui.github.io/vant/', '/icons/vant.svg'),
-      skill('React', 'https://react.dev/', '/icons/react.svg'),
-      skill('Next.js', 'https://nextjs.org/', '/icons/nextdotjs.svg'),
-      skill('Astro', 'https://astro.build/', '/icons/astro.svg'),
-      skill('Nitro', 'https://nitro.build/', '/icons/nitro.svg'),
-      skill('Tailwind CSS', 'https://tailwindcss.com/', '/icons/tailwindcss.svg'),
-      skill('HTML', 'https://developer.mozilla.org/en-US/docs/Web/HTML', '/icons/html5.svg'),
-      skill('CSS', 'https://developer.mozilla.org/en-US/docs/Web/CSS', '/icons/css.svg')
-    ]
-  },
-  {
-    label: 'Tools',
-    items: [
-      skill('Git', 'https://git-scm.com/', '/icons/git.svg'),
-      skill('Postman', 'https://www.postman.com/', '/icons/postman.svg'),
-      skill('Linux', 'https://www.linux.org/', '/icons/linux.svg'),
-      skill('SSH', 'https://www.openssh.com/', '/icons/ssh.svg'),
-      skill('Vite', 'https://vite.dev/', '/icons/vite.svg')
+      skill('Claude Code', 'https://claude.com/product/claude-code', '/icons/claude-code.svg'),
+      skill('Codex', 'https://openai.com/codex/', '/icons/codex.svg'),
+      skill('OpenCode', 'https://opencode.ai/', '/icons/opencode.svg'),
+      skill('Grok Bot', 'https://grok.com/product/bot', '/icons/grok.svg'),
+      skill('Cursor', 'https://cursor.com/', '/icons/cursor.svg'),
+      skill('Antigravity', 'https://antigravity.google/', '/icons/antigravity.svg')
     ]
   },
   {
     label: 'AI tools',
     items: [
-      skill('Codex', 'https://openai.com/codex/', '/icons/codex.svg'),
-      skill('Claude', 'https://claude.ai/', '/icons/claude.svg'),
-      skill('OpenCode', 'https://opencode.ai/', '/icons/opencode.svg'),
-      skill('Antigravity', 'https://antigravity.google/', '/icons/antigravity.svg')
-    ]
-  },
-  {
-    label: 'Deploy',
-    items: [
-      skill('cPanel', 'https://cpanel.net/', '/icons/cpanel.svg'),
-      skill('DigitalOcean', 'https://www.digitalocean.com/', '/icons/digitalocean.svg'),
-      skill('Netlify', 'https://www.netlify.com/', '/icons/netlify.svg'),
-      skill('Vercel', 'https://vercel.com/', '/icons/vercel.svg')
+      skill('Orca', 'https://orca.dev/', '/icons/orca.png'),
+      skill('Amp', 'https://ampcode.com/', '/icons/amp.svg'),
+      skill('T3 Code', 'https://t3.codes/', '/icons/t3code.png')
     ]
   },
   {

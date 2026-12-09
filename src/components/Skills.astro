@@ -10,7 +10,7 @@ import { skillGroups } from '../data/resume';
         {group.items.map((item) => (
           <li>
             <a href={item.url} target="_blank" rel="noreferrer">
-              <img class="tag-logo" src={item.icon} alt="" width="14" height="14" loading="lazy" decoding="async" />
+              <img class="tag-logo" src={item.icon} alt="" height="16" loading="lazy" decoding="async" />
               <span>{item.name}</span>
             </a>
           </li>
@@ -19,7 +19,3 @@ import { skillGroups } from '../data/resume';
     </div>
   ))}
 </div>
-
-<p class="section-note">
-  Also comfortable with Inertia, PostgreSQL, SQLite, Tauri, and Rust.
-</p>
