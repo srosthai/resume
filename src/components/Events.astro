@@ -3,7 +3,7 @@ import { events } from '../data/resume';
 ---
 
 <div class="events">
-  {events.map((event) => (
+  {events.map((event, eventIndex) => (
     <article class="event">
       <div class="event__meta">
         <p class="event__type">{event.type}</p>
@@ -56,6 +56,7 @@ import { events } from '../data/resume';
                 class="event__photo"
                 data-lightbox-src={photo.src}
                 data-lightbox-alt={photo.alt}
+                data-lightbox-group={eventIndex}
                 aria-label={`View photo: ${photo.alt}`}
               >
                 <img

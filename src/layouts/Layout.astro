@@ -185,7 +185,14 @@ const jsonLd = {
       <button type="button" class="photo-dialog__close" data-photo-close aria-label="Close photo">
         <span aria-hidden="true">×</span>
       </button>
+      <button type="button" class="photo-dialog__nav photo-dialog__nav--prev" data-photo-prev aria-label="Previous photo">
+        <span aria-hidden="true">‹</span>
+      </button>
       <img data-photo-image src="" alt="" width="1200" height="800" />
+      <button type="button" class="photo-dialog__nav photo-dialog__nav--next" data-photo-next aria-label="Next photo">
+        <span aria-hidden="true">›</span>
+      </button>
+      <p class="photo-dialog__count" data-photo-count aria-live="polite"></p>
     </dialog>
 
     <script is:inline>
@@ -256,20 +263,53 @@ const jsonLd = {
       (() => {
         const dialog = document.querySelector('[data-photo-dialog]');
         const image = dialog?.querySelector('[data-photo-image]');
+        const count = dialog?.querySelector('[data-photo-count]');
+        const previous = dialog?.querySelector('[data-photo-prev]');
+        const next = dialog?.querySelector('[data-photo-next]');
         if (!dialog || !image) return;
+
+        let group = [];
+        let index = 0;
+
+        const show = (nextIndex) => {
+          if (!group.length) return;
+          index = (nextIndex + group.length) % group.length;
+          const trigger = group[index];
+          image.src = trigger.getAttribute('data-lightbox-src') || '';
+          image.alt = trigger.getAttribute('data-lightbox-alt') || '';
+          if (count) count.textContent = `${index + 1} / ${group.length}`;
+        };
+
+        const open = (trigger) => {
+          const groupId = trigger.getAttribute('data-lightbox-group');
+          group = Array.from(document.querySelectorAll(`[data-lightbox-group="${groupId}"]`));
+          show(group.indexOf(trigger));
+          dialog.showModal();
+        };
 
         const close = () => dialog.close();
         dialog.querySelector('[data-photo-close]')?.addEventListener('click', close);
+        previous?.addEventListener('click', () => show(index - 1));
+        next?.addEventListener('click', () => show(index + 1));
+
         dialog.addEventListener('click', (event) => {
           if (event.target === dialog) close();
+        });
+
+        dialog.addEventListener('keydown', (event) => {
+          if (event.key === 'ArrowLeft') {
+            event.preventDefault();
+            show(index - 1);
+          } else if (event.key === 'ArrowRight') {
+            event.preventDefault();
+            show(index + 1);
+          }
         });
 
         document.addEventListener('click', (event) => {
           const trigger = event.target.closest?.('[data-lightbox-src]');
           if (!trigger) return;
-          image.src = trigger.getAttribute('data-lightbox-src') || '';
-          image.alt = trigger.getAttribute('data-lightbox-alt') || '';
-          dialog.showModal();
+          open(trigger);
         });
       })();
     </script>

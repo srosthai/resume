@@ -221,9 +221,9 @@ export const projects: Project[] = [
       'A community-built Cambodia travel platform. Explore real routes, make them your own, and share the trips you know.',
     stack: ['Next.js', 'React'],
     cover: '/projects/tosder.webp',
-    coverAlt: 'TosDer Cambodia travel platform cover',
-    coverWidth: 1200,
-    coverHeight: 630,
+    coverAlt: 'TosDer Cambodia travel platform homepage',
+    coverWidth: 1280,
+    coverHeight: 640,
     fit: 'cover',
     links: [{ label: 'View', href: 'https://tosder.srosthai.me/' }]
   }
