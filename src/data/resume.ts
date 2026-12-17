@@ -196,6 +196,20 @@ export const projects: Project[] = [
     coverHeight: 640,
     fit: 'cover',
     links: [{ label: 'View', href: 'https://tosder.srosthai.me/' }]
+  },
+  {
+    title: 'RentMee',
+    type: 'Full stack',
+    year: '2026',
+    description:
+      'Rental billing for room and property owners in Cambodia. Record utilities, generate QR invoices, send them on Telegram, and track what has been paid.',
+    stack: ['Laravel', 'React', 'MySQL', 'Tailwind CSS'],
+    cover: '/projects/rentmee.webp',
+    coverAlt: 'RentMee homepage with a sample rental invoice',
+    coverWidth: 1440,
+    coverHeight: 900,
+    fit: 'cover',
+    links: [{ label: 'View', href: 'https://rentmee.srosthai.me/' }]
   }
 ];
 
