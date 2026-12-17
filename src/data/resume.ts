@@ -153,23 +153,6 @@ export const skillGroups: SkillGroup[] = [
 ];
 export const projects: Project[] = [
   {
-    title: 'ServerDesk',
-    type: 'Desktop app',
-    year: '2026',
-    description:
-      'A local-first desktop app for managing Linux VPS servers over SSH. Inventory, monitoring, terminals, services, and files in one workspace — with no hosted account or server agent.',
-    stack: ['Tauri 2', 'Rust', 'React 19', 'TypeScript', 'SQLite', 'SSH/SFTP'],
-    cover: '/projects/server-desk.webp',
-    coverAlt: 'ServerDesk logo',
-    coverWidth: 1200,
-    coverHeight: 800,
-    fit: 'cover',
-    links: [
-      { label: 'View', href: 'https://serdesk.srosthai.me/' },
-      { label: 'GitHub', href: 'https://github.com/srosthai/ServerDesk' }
-    ]
-  },
-  {
     title: 'Bandith Card Store',
     type: 'Full stack',
     year: '2026',
@@ -210,6 +193,23 @@ export const projects: Project[] = [
     coverHeight: 900,
     fit: 'cover',
     links: [{ label: 'View', href: 'https://rentmee.srosthai.me/' }]
+  },
+  {
+    title: 'ServerDesk',
+    type: 'Desktop app',
+    year: '2026',
+    description:
+      'A local-first desktop app for managing Linux VPS servers over SSH. Inventory, monitoring, terminals, services, and files in one workspace — with no hosted account or server agent.',
+    stack: ['Tauri 2', 'Rust', 'React 19', 'TypeScript', 'SQLite', 'SSH/SFTP'],
+    cover: '/projects/server-desk.webp',
+    coverAlt: 'ServerDesk logo',
+    coverWidth: 1200,
+    coverHeight: 800,
+    fit: 'cover',
+    links: [
+      { label: 'View', href: 'https://serdesk.srosthai.me/' },
+      { label: 'GitHub', href: 'https://github.com/srosthai/ServerDesk' }
+    ]
   }
 ];
 
