@@ -185,10 +185,10 @@ export const projects: Project[] = [
     type: 'Full stack',
     year: '2026',
     description:
-      'Rental billing for room and property owners in Cambodia. Record utilities, generate QR invoices, send them on Telegram, and track what has been paid.',
+      'Room rental and guest house management for owners in Cambodia. Run utility billing, QR invoices, bookings, housekeeping, and nightly stays from one account.',
     stack: ['Laravel', 'React', 'MySQL', 'Tailwind CSS'],
     cover: '/projects/rentmee.webp',
-    coverAlt: 'RentMee homepage with a sample rental invoice',
+    coverAlt: 'RentMee homepage for room rentals and guest houses with a sample invoice',
     coverWidth: 1440,
     coverHeight: 900,
     fit: 'cover',
