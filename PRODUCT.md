@@ -33,7 +33,7 @@ Visitors scan on desktop and mobile, then open GitHub, project sites, email, or 
 - Profile photo supplied by the owner at `IMG_1180.JPG`; used for the lanyard badge, favicon, social preview, and full-portrait lightbox.
 - SEO: canonical URL, Open Graph and Twitter cards, JSON-LD for Person, ProfilePage, and WebSite, XML sitemap, robots.
 - React Bits components are installed as source and must work without blocking content. Motion respects `prefers-reduced-motion`.
-- Current role: Vehabooking, Full Stack Developer, Jul 2025–present. Previous role: eOcambo Technology, Backend Laravel Developer, 2023–2025. No certifications are listed because none are evidenced.
+- Experience listed: eOcambo Technology, Backend Laravel Developer, 2023–2025, and IT Support, 2022–2023. No certifications are listed because none are evidenced.
 
 ## Brand Commitments
 
