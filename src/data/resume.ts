@@ -13,9 +13,10 @@ export interface Profile {
 
 export interface Job {
   company: string;
+  logo?: string;
   role: string;
   period: string;
-  location: string;
+  location?: string;
   summary: string;
   points: string[];
   url?: string;
@@ -78,6 +79,19 @@ export const jobs: Job[] = [
       'Collaborate with the product team to ship and maintain production features.'
     ],
     url: 'https://vehabooking.com/'
+  },
+  {
+    company: 'Bigfoot Mediatech',
+    logo: '/bigfoot-mediatech.webp',
+    role: 'Web Developer',
+    period: '3 months',
+    summary: 'Maintained the company website and connected it to customer support and payment tools.',
+    points: [
+      'Connected the website to FreeScout so the team could track and reply to customer requests.',
+      'Added Binance Pay so customers could pay through the website.',
+      'Built backend APIs that let the website send and receive data from other services.'
+    ],
+    url: 'https://bigfootmediatech.com/'
   },
   {
     company: 'eOcambo Technology',
