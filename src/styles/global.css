@@ -654,15 +654,6 @@ section[id] {
   font-weight: 600;
 }
 
-.job__company img {
-  display: inline-block;
-  vertical-align: middle;
-  margin-right: 10px;
-  padding: 4px;
-  background: #fff;
-  object-fit: contain;
-}
-
 .job__summary {
   margin-top: 14px;
   color: var(--muted);

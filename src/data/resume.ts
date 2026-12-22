@@ -13,7 +13,6 @@ export interface Profile {
 
 export interface Job {
   company: string;
-  logo?: string;
   role: string;
   period: string;
   location?: string;
@@ -82,7 +81,6 @@ export const jobs: Job[] = [
   },
   {
     company: 'Bigfoot Mediatech',
-    logo: '/bigfoot-mediatech.webp',
     role: 'Web Developer',
     period: '3 months',
     summary: 'Maintained the company website and connected it to customer support and payment tools.',
