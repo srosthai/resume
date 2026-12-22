@@ -67,6 +67,19 @@ export const approach = [
 
 export const jobs: Job[] = [
   {
+    company: 'Vehabooking',
+    role: 'Full Stack Developer',
+    period: 'Jul 2025 — Present',
+    location: 'Cambodia',
+    summary: 'Build the product behind a Cambodia travel booking platform.',
+    points: [
+      'Build and maintain full-stack features for a travel booking platform.',
+      'Work across the booking flow for tours, transport, events, and tickets.',
+      'Collaborate with the product team to ship and maintain production features.'
+    ],
+    url: 'https://vehabooking.com/'
+  },
+  {
     company: 'eOcambo Technology',
     role: 'Backend Laravel Developer',
     period: 'Jul 2023 — 2025',
