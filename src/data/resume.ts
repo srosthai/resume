@@ -83,10 +83,10 @@ export const jobs: Job[] = [
     company: 'Bigfoot Mediatech',
     role: 'Web Developer',
     period: '3 months',
-    summary: 'Maintained the company website and connected it to customer support and payment tools.',
+    summary: 'Maintained the company website and integrated customer support and payment tools.',
     points: [
-      'Connected the website to FreeScout so the team could track and reply to customer requests.',
-      'Added Binance Pay so customers could pay through the website.',
+      'Integrated FreeScout with the website so the team could track and reply to customer requests.',
+      'Integrated Binance Pay so customers could pay through the website.',
       'Built backend APIs that let the website send and receive data from other services.'
     ],
     url: 'https://bigfootmediatech.com/'
