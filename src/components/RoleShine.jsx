@@ -7,8 +7,8 @@ export default function RoleShine({ text }) {
       <span className="role-shine role-shine--light" aria-hidden="true">
         <ShinyText
           text={text}
-          color="#101820"
-          shineColor="#2f5d50"
+          color="#0a0a0a"
+          shineColor="#a3a3a3"
           speed={1.2}
           delay={2}
           angle={110}
@@ -22,8 +22,8 @@ export default function RoleShine({ text }) {
       <span className="role-shine role-shine--dark" aria-hidden="true">
         <ShinyText
           text={text}
-          color="#f0eee6"
-          shineColor="#9dbfae"
+          color="#f5f5f5"
+          shineColor="#737373"
           speed={1.2}
           delay={2}
           angle={110}

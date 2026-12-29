@@ -2,6 +2,7 @@
 import '@fontsource-variable/archivo/wght.css';
 import '@fontsource/ibm-plex-mono/400.css';
 import '../styles/global.css';
+import archivoLatin from '@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2?url';
 
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -112,6 +113,7 @@ const jsonLd = {
         }
       })();
     </script>
+    <link rel="preload" href={archivoLatin} as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content="Sros Thai" />
@@ -173,7 +175,7 @@ const jsonLd = {
       <button type="button" class="photo-dialog__nav photo-dialog__nav--prev" data-photo-prev aria-label="Previous photo">
         <span aria-hidden="true">‹</span>
       </button>
-      <img data-photo-image src="" alt="" width="1200" height="800" />
+      <img data-photo-image alt="" width="1200" height="800" />
       <button type="button" class="photo-dialog__nav photo-dialog__nav--next" data-photo-next aria-label="Next photo">
         <span aria-hidden="true">›</span>
       </button>
@@ -256,6 +258,11 @@ const jsonLd = {
         let group = [];
         let index = 0;
 
+        const preload = (position) => {
+          const trigger = group[(position + group.length) % group.length];
+          new Image().src = trigger.getAttribute('data-lightbox-src') || '';
+        };
+
         const show = (nextIndex) => {
           if (!group.length) return;
           index = (nextIndex + group.length) % group.length;
@@ -263,6 +270,8 @@ const jsonLd = {
           image.src = trigger.getAttribute('data-lightbox-src') || '';
           image.alt = trigger.getAttribute('data-lightbox-alt') || '';
           if (count) count.textContent = `${index + 1} / ${group.length}`;
+          preload(index + 1);
+          preload(index - 1);
         };
 
         const open = (trigger) => {
@@ -273,6 +282,8 @@ const jsonLd = {
         };
 
         const close = () => dialog.close();
+        // Drop the old photo so it never flashes when another one opens.
+        dialog.addEventListener('close', () => image.removeAttribute('src'));
         dialog.querySelector('[data-photo-close]')?.addEventListener('click', close);
         previous?.addEventListener('click', () => show(index - 1));
         next?.addEventListener('click', () => show(index + 1));

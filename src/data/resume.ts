@@ -274,10 +274,10 @@ export const events: EventItem[] = [
     role: 'Participant',
     result: '2nd Place',
     organizers: [
-      { name: 'Techo Startup Center', url: 'https://tsc.gov.kh/', logo: '/events/organizers/tsc.png' },
-      { name: 'Ministry of Economy and Finance', url: 'https://mef.gov.kh/', logo: '/events/organizers/mef.svg' }
+      { name: 'Techo Startup Center', url: 'https://tsc.gov.kh/', logo: '/events/organizers/tsc.webp' },
+      { name: 'Ministry of Economy and Finance', url: 'https://mef.gov.kh/', logo: '/events/organizers/mef.webp' }
     ],
-    sponsor: { name: 'Wing Bank', url: 'https://www.wingbank.com.kh/en', logo: '/events/organizers/wing-bank.svg' },
+    sponsor: { name: 'Wing Bank', url: 'https://www.wingbank.com.kh/en', logo: '/events/organizers/wing-bank.webp' },
     gallery: [
       { src: '/events/turing-cycle9/01.webp', alt: 'Turing Hackathon Cycle 9 team at the venue' },
       { src: '/events/turing-cycle9/02.webp', alt: 'Team working on laptops during Turing Hackathon Cycle 9' },
@@ -304,7 +304,7 @@ export const events: EventItem[] = [
     ],
     coOrganizers: [
       { name: 'Jobify', url: 'https://jobify.works/km', logo: '/events/organizers/jobify.svg' },
-      { name: 'Wedatau', url: 'https://wedatau.org/', logo: '/events/organizers/wedatau.png' },
+      { name: 'Wedatau', url: 'https://wedatau.org/', logo: '/events/organizers/wedatau.webp' },
       { name: 'MyLekha', url: 'https://mylekha.net/km/%E1%9E%91%E1%9F%86%E1%9E%96%E1%9F%90%E1%9E%9A%E1%9E%8A%E1%9E%BE%E1%9E%98/', logo: '/events/organizers/mylekha.webp' }
     ],
     gallery: [

@@ -2,6 +2,7 @@ import SpotlightCard from './reactbits/SpotlightCard';
 
 export default function ProjectRow({ project }) {
   const primary = project.links[0];
+  const coverWidth = project.coverWidth ?? (project.fit === 'contain' ? 800 : 1200);
 
   return (
     <SpotlightCard
@@ -31,8 +32,10 @@ export default function ProjectRow({ project }) {
         <img
           className={project.fit === 'contain' ? 'is-contain' : undefined}
           src={project.cover}
+          srcSet={`${project.cover.replace('.webp', '-800.webp')} 800w, ${project.cover} ${coverWidth}w`}
+          sizes="(max-width: 720px) 90vw, 240px"
           alt={project.coverAlt}
-          width={project.coverWidth ?? (project.fit === 'contain' ? 800 : 1200)}
+          width={coverWidth}
           height={project.coverHeight ?? (project.fit === 'contain' ? 800 : 800)}
           loading="lazy"
           decoding="async"

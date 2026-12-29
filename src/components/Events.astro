@@ -1,5 +1,8 @@
 ---
 import { events } from '../data/resume';
+
+// The grid uses small copies; the popup loads the full photo.
+const thumbnail = (src: string) => src.replace(/\/([^/]+)$/, '/thumbs/$1');
 ---
 
 <div class="events">
@@ -104,7 +107,7 @@ import { events } from '../data/resume';
                 aria-label={`View photo: ${photo.alt}`}
               >
                 <img
-                  src={photo.src}
+                  src={thumbnail(photo.src)}
                   alt={photo.alt}
                   width="1200"
                   height="800"

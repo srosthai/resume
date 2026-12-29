@@ -40,7 +40,7 @@ The palette is intentionally monochrome. The portrait is the only color in the i
 
 ## Motion
 
-- Scroll: one React Bits `AnimatedContent` reveal per section. 24px rise, opacity 0→1, 700ms, `power3.out`, once. No per-card cascade, blur, or tilt.
+- Scroll: one `Reveal.astro` CSS reveal per section. 24px rise, opacity 0→1, 700ms, ease-out, once. No per-card cascade, blur, or tilt.
 - Navigation: `GooeyNav` gooey pill/fleck transition between active sections.
 - Hero: the name rises letter by letter once. The lanyard hangs still and flips on click; the mobile static card opens the portrait lightbox.
 - Theme: circular View Transition reveal from the toggle, with a short color fallback.
@@ -53,7 +53,6 @@ The palette is intentionally monochrome. The portrait is the only color in the i
 - `SpotlightCard` — project rows with a restrained monochrome spotlight.
 - `SpecularButton` — email action on the contact band, rendered as a link.
 - `ShinyText` — role line, light and dark variants.
-- `AnimatedContent` — the single scroll-reveal primitive.
 - `Section` — shared label rail layout.
 - `ThemeToggle` — inline script and static button; no framework needed.
 

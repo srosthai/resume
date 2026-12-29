@@ -778,7 +778,7 @@ const Lanyard = ({
 
     const anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
     const scene = new THREE.Scene();
-    const environment = buildEnvironment(renderer);
+    let environment = buildEnvironment(renderer);
     scene.environment = environment.texture;
     const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 200);
     const keyLight = new THREE.DirectionalLight(0xffffff, 1.6);
@@ -867,7 +867,7 @@ const Lanyard = ({
     const mouth = new THREE.Vector3();
     const tuck = new THREE.Vector3();
     const curve = new THREE.CatmullRomCurve3(controls, false, 'centripetal');
-    const view = { width: 1, height: 1 };
+    const view = { width: 1, height: 1, ratio: 0 };
     let layout = cardLayout('portrait', 0.3);
     let applied = {};
     let strapScale = STRAP_WIDTH;
@@ -881,6 +881,7 @@ const Lanyard = ({
     let hovering = false;
     let press = null;
     let imageToken = 0;
+    let readyFired = false;
     const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 
     const paintFaces = () => {
@@ -980,6 +981,10 @@ const Lanyard = ({
           images.strap = strap;
           paintFaces();
           repaintStrap();
+          if (readyFired || (s.frontImage && !front)) return;
+          readyFired = true;
+          render();
+          onReady?.();
         });
       }
       const faceKey = `${layoutKey}|${s.cardColor}|${s.imageFit}`;
@@ -1207,18 +1212,29 @@ const Lanyard = ({
       start();
     };
 
+    let hoverFrame = 0;
+    const hoverPoint = { clientX: 0, clientY: 0 };
+    const updateHover = () => {
+      hoverFrame = 0;
+      if (sim.grab) return;
+      toPointer(hoverPoint);
+      hovering = !!pickCard();
+      setCursor(hovering ? 'grab' : '');
+    };
+
     const onPointerMove = event => {
       if (!settingsRef.current.interactive) return;
-      toPointer(event);
       if (sim.grab) {
+        toPointer(event);
         if (press && Math.hypot(event.clientX - press.x, event.clientY - press.y) > 6) press = null;
         raycaster.ray.at(sim.grab.reach, sim.grab.target);
         start();
         return;
       }
       if (event.pointerType === 'touch') return;
-      hovering = !!pickCard();
-      setCursor(hovering ? 'grab' : '');
+      hoverPoint.clientX = event.clientX;
+      hoverPoint.clientY = event.clientY;
+      if (!hoverFrame) hoverFrame = requestAnimationFrame(updateHover);
     };
 
     const onPointerUp = event => {
@@ -1245,10 +1261,13 @@ const Lanyard = ({
     canvas.addEventListener('touchstart', onTouchStart, { passive: false });
 
     const resize = () => {
-      view.width = Math.max(1, container.clientWidth);
-      view.height = Math.max(1, container.clientHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      renderer.setSize(view.width, view.height, false);
+      const width = Math.max(1, container.clientWidth);
+      const height = Math.max(1, container.clientHeight);
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      if (width === view.width && height === view.height && ratio === view.ratio) return;
+      Object.assign(view, { width, height, ratio });
+      // Sets size and pixel ratio together, so the buffer is reallocated once.
+      renderer.setDrawingBufferSize(width, height, ratio);
       apply();
       render();
     };
@@ -1265,17 +1284,26 @@ const Lanyard = ({
     };
     document.addEventListener('visibilitychange', onVisibility);
 
+    // Three re-uploads textures and geometry itself, but the environment map only exists on the GPU.
+    const onContextRestored = () => {
+      environment = buildEnvironment(renderer);
+      scene.environment = environment.texture;
+      start();
+    };
+    canvas.addEventListener('webglcontextrestored', onContextRestored);
+
     applyRef.current = apply;
     resize();
-    onReady?.();
 
     return () => {
       alive = false;
       cancelAnimationFrame(raf);
+      cancelAnimationFrame(hoverFrame);
       applyRef.current = null;
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
       document.removeEventListener('visibilitychange', onVisibility);
+      canvas.removeEventListener('webglcontextrestored', onContextRestored);
       canvas.removeEventListener('pointerdown', onPointerDown);
       canvas.removeEventListener('pointermove', onPointerMove);
       canvas.removeEventListener('pointerup', onPointerUp);

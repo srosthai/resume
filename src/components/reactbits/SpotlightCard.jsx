@@ -189,7 +189,7 @@ const SpotlightCard = ({
     };
 
     const wake = () => {
-      if (raf || !alive) return;
+      if (raf || !alive || !state.visible) return;
       last = performance.now();
       raf = requestAnimationFrame(tick);
     };

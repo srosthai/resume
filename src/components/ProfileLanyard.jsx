@@ -5,6 +5,10 @@ let lanyardPromise;
 const loadLanyard = () => {
   if (!lanyardPromise) {
     lanyardPromise = import('./reactbits/Lanyard').then((module) => module.default);
+    // Do not cache a failed import, so a later attempt can succeed.
+    lanyardPromise.catch(() => {
+      lanyardPromise = undefined;
+    });
   }
   return lanyardPromise;
 };
@@ -24,15 +28,35 @@ export default function ProfileLanyard() {
   }, []);
 
   useEffect(() => {
-    if (Lanyard) return;
     let alive = true;
-    loadLanyard().then((component) => {
-      if (alive) setLanyard(() => component);
-    });
+    const stopWaiting = () => {
+      window.removeEventListener('online', retry);
+      document.removeEventListener('visibilitychange', retry);
+    };
+    const load = () => {
+      loadLanyard().then(
+        (component) => {
+          if (alive) setLanyard(() => component);
+        },
+        () => {
+          // Keep the static card and retry on reconnect or when the tab is shown again.
+          if (!alive) return;
+          window.addEventListener('online', retry);
+          document.addEventListener('visibilitychange', retry);
+        }
+      );
+    };
+    const retry = () => {
+      if (document.hidden) return;
+      stopWaiting();
+      load();
+    };
+    load();
     return () => {
       alive = false;
+      stopWaiting();
     };
-  }, [Lanyard]);
+  }, []);
 
   const openPortrait = () => {
     const dialog = dialogRef.current;
@@ -90,6 +114,8 @@ export default function ProfileLanyard() {
             interactive
             intro={false}
             className="hero-lanyard"
+            // Hidden until painted, so the static card stays visible and clickable underneath.
+            style={ready ? undefined : { visibility: 'hidden' }}
             onReady={() => setReady(true)}
           />
         ) : null}

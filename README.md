@@ -14,9 +14,8 @@ Live site: [resume.srosthai.me](https://resume.srosthai.me)
   - `SpotlightCard` for selected project rows
   - `SpecularButton` for the email action
   - `ShinyText` for the role line
-  - `AnimatedContent` for the scroll reveal
 - Self-hosted Archivo and IBM Plex Mono via Fontsource
-- Three.js for the lanyard, GSAP for the reveal
+- Three.js for the lanyard, CSS transitions for the scroll reveal
 - No Tailwind, no backend, no database
 
 ## Commands
